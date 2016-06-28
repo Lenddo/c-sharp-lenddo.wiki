@@ -1,6 +1,6 @@
 #Table of Contents
 * [Home](https://github.com/Lenddo/c-sharp-lenddo/wiki/Home/_edit)
-** [Home](https://github.com/Lenddo/c-sharp-lenddo/wiki/Home/_edit)
+* * [Home](https://github.com/Lenddo/c-sharp-lenddo/wiki/Home/_edit)
 
 #Introduction
 The C# Lenddo Client is a .NET (portable) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. Note that function calls are done asynchronously.
