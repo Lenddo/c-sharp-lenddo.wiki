@@ -28,24 +28,23 @@ Let us invoke the ApplicationVerification function and see the response
 ```
 
 serviceClient.ApplicationVerification("MyAppId", "MyPartnerScriptId", (IResponse result) => {
-   ApplicationVerificationResponse response = (ApplicationVerificationResponse) result;
-      if (response.Error != null)
-      {
-         if (response.Body != null)
-      {
-         this.txtLenddoSays.Text = "Error returned:" + response.Body;
-      }
-         else
-      {
-         this.txtLenddoSays.Text = "ERROR:" + response.Error.Message;
-      }
-   }
-   else
-   {
-      this.txtLenddoSays.Text = "Hello Partnerscript#" + response.Data.PartnerScriptId.ToString() + "!";
-   }
+    try {
+        //Lenddo server has responded, do anything you want here
+    } catch (Exception ex) {
+        //handle errors here
+    }
 });
 ```
 
 ##Callback
 The ApplicationVerification sample above requires 3 parameters, the first two are the necessary parameters to make the request while the third is an Anonymous Function that serves as the callback. In the SDK, the Callback parameter is a delegate which has the format Callback(Lenddo.API.Response.IResponse response). Once the client SDK receives a response from the Lenddo Services, it will try to manage the data and then trigger the callback passing all these data into the IResponse parameter. all the API Functions in the SDK receives responses thru this callback scheme. The reason behind it is the fact that the calls are all done **Asynchronously** and therefore it is up to the developer consuming this SDK to manage the client interface state to ensure that their users will not get confused if the request was submitted or is in progress.
+
+```
+(IResponse result) => {
+    try {
+        //Lenddo server has responded, do anything you want here
+    } catch (Exception ex) {
+        //handle errors here
+    }
+}
+```
