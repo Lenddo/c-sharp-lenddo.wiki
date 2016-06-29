@@ -10,27 +10,27 @@ This function checks the verification state of the User Application.
 ###Parameters
 * **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
-* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type IResponse.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type ApplicationVerificationResponse.
 
 Example
 ```
 serviceClient.ApplicationVerification(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (ApplicationVerificationResponse response) => {
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        Textbox1.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        Textbox1.Text = "ERROR:" + response.Error.Message;
-                    }
-                }
-                else
-                {
-                    Textbox1.Text = "Hello Partnerscript#" + response.Data.PartnerScriptId.ToString() + "!";
-                }
-            });
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		Textbox1.Text = "Hello Partnerscript#" + response.Data.PartnerScriptId.ToString() + "!";
+	}
+});
 ```
 
 ##ApplicationScore
@@ -42,27 +42,27 @@ This function checks the Lenddo Score result of the User Application.
 ###Parameters
 * **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
-* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type IResponse.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type ApplicationScoreResponse.
 
 Example
 ```
 serviceClient.ApplicationScore(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (ApplicationScoreResponse response ) => {
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        Textbox1.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        Textbox1.Text = "ERROR:" + response.Error.Message;
-                    }
-                }
-                else
-                {
-                    Textbox1.Text = "Congratulations! You scored " + response.Data.Score.ToString() + "!";
-                }
-            });
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		Textbox1.Text = "Congratulations! You scored " + response.Data.Score.ToString() + "!";
+	}
+});
 ```
 
 ##ApplicationDecision
@@ -74,25 +74,25 @@ This function checks the Lenddo Decision for the User Application.
 ###Parameters
 * **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
-* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type IResponse.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type ApplicationDecisionResponse.
 
 Example
 ```
 serviceClient.ApplicationDecision(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (ApplicationDecisionResponse response ) => {
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        Textbox1.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        Textbox1.Text = "ERROR:" + response.Error.Message;
-                    }
-                }
-                else
-                {
-                    Textbox1.Text = "Lenddo recommends that you " + response.Data.Decision.ToString() + " the applicant!";
-                }
-            });
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		Textbox1.Text = "Lenddo recommends that you " + response.Data.Decision.ToString() + " the applicant!";
+	}
+});
 ```
