@@ -37,7 +37,7 @@ whiteLabelClient.SendPartnerToken(CLIENT_ID, WhiteLabelClient.Providers.Facebook
 	}
 	else
 	{
-		this.txtLenddoSays.Text = "Generated profile Id '" + response.Data.ProfileId.ToString() + "'.";
+		Textbox1.Text = "Generated profile Id '" + response.Data.ProfileId.ToString() + "'.";
 	}
 });
 ```
@@ -76,7 +76,7 @@ whiteLabelClient.CommitPartnerJob(CLIENT_ID, PARTNER_SCRIPT_ID, profileIds, ver,
                 if (response.Data.IsSuccess) {
                     Textbox1.Text = "Job submitted successfully!";
                 } else
-                    this.txtLenddoSays.Text = "Job was not submitted successfully!";
+                    Textbox1.Text = "Job was not submitted successfully!";
                 }
 	}
 });
