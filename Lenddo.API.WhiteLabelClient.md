@@ -1,8 +1,7 @@
 #Introduction
 The WhiteLabel Client allows 3rd party clients to utilize Lenddo services without having the user leave their own ecosystem. It provides two primary functions, sending a network token (SendPartnerToken), and sending an application (CommitPartnerJob).
 
-##SendPartnerToken(string applicationId, Providers provider, string oAuthKey, 
-string oAuthSecret, SendPartnerTokenCallback clientCallback)
+##SendPartnerToken(string applicationId, Providers provider, string oAuthKey, string oAuthSecret, SendPartnerTokenCallback clientCallback)
 This function allows you to send social network oauth tokens to Lenddo. These tokens will be used in the second step (CommitPartnerJob) to provide scoring services for your client. This call returns a profile_id which you will be required to save so that you can send it for use with the CommitPartnerJob function.
 
 ###Parameters
