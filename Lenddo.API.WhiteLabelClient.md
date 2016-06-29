@@ -2,7 +2,7 @@
 The **WhiteLabelClient** allows 3rd party clients to utilize Lenddo services without having the user leave their own ecosystem. It provides two primary functions, sending a network token (SendPartnerToken), and sending an application (CommitPartnerJob).
 
 ##SendPartnerToken
-```
+```c#
 //Format
 SendPartnerToken(string applicationId, Providers provider, string oAuthKey, string oAuthSecret, SendPartnerTokenCallback clientCallback)
 ```
@@ -20,7 +20,7 @@ This function allows you to send social network oauth tokens to Lenddo. These to
 * **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type SendPartnerTokenResponse.
 
 Example
-```
+```c#
 WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
 whiteLabelClient.SendPartnerToken(CLIENT_ID, WhiteLabelClient.Providers.Facebook,
 	"V@l1dOAuthKeyF0RProV1Der", null, (SendPartnerTokenResponse response) => {
@@ -43,7 +43,7 @@ whiteLabelClient.SendPartnerToken(CLIENT_ID, WhiteLabelClient.Providers.Facebook
 ```
 
 ##CommitPartnerJobCallback
-```
+```c#
 //Format
 CommitPartnerJob(string applicationId, string partnerScriptId, string[] profileIds, VerificationData verification, CommitPartnerJobCallback clientCallback)
 ```
@@ -57,7 +57,7 @@ This function creates a job for scoring based on the a one-time-use id (known as
 * **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type CommitPartnerJobResponse.
 
 Example
-```
+```c#
 WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
 whiteLabelClient.CommitPartnerJob(CLIENT_ID, PARTNER_SCRIPT_ID, profileIds, ver, (CommitPartnerJobResponse response) => {
 	if (response.Error != null)
