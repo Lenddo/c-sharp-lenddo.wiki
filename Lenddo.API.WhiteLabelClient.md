@@ -1,5 +1,5 @@
 #Introduction
-The WhiteLabel Client allows 3rd party clients to utilize Lenddo services without having the user leave their own ecosystem. It provides two primary functions, sending a network token (SendPartnerToken), and sending an application (CommitPartnerJob).
+The **WhiteLabelClient** allows 3rd party clients to utilize Lenddo services without having the user leave their own ecosystem. It provides two primary functions, sending a network token (SendPartnerToken), and sending an application (CommitPartnerJob).
 
 ##SendPartnerToken
 ```
@@ -9,15 +9,15 @@ SendPartnerToken(string applicationId, Providers provider, string oAuthKey, stri
 This function allows you to send social network oauth tokens to Lenddo. These tokens will be used in the second step (CommitPartnerJob) to provide scoring services for your client. This call returns a profile_id which you will be required to save so that you can send it for use with the CommitPartnerJob function.
 
 ###Parameters
-* applicationId - this is the client id that you're posting the token for. This must match the APPLICATION_ID you use in the CommitPartnerJob function.
-* provider- this is the token provider. Valid values are provided in the enum WhiteLabelClient.Providers.
-* oAuthKey- this is the key returned by oauth for interacting with the token.
+* **applicationId** - this is the client id that you're posting the token for. This must match the APPLICATION_ID you use in the CommitPartnerJob function.
+* **provider**- this is the token provider. Valid values are provided in the enum WhiteLabelClient.Providers.
+* **oAuthKey**- this is the key returned by oauth for interacting with the token.
 
     > **note:** The **key** and **secret** are not your _application_ key and secret.
     > They're the values which are returned after a user successfully authenticates with the social network's oauth.successfully authenticates with the social network's oauth.
 
-* oAuthSecret- optional, put an empty string if not applicable. Some OAuth providers may return a secret, when this is returned Lenddo will required the secret to use the token.
-* clientCallback - An anonymous function that gets called upon completion. This function must contain parameter of type SendPartnerTokenResponse.
+* **oAuthSecret**- optional, put an empty string if not applicable. Some OAuth providers may return a secret, when this is returned Lenddo will required the secret to use the token.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type SendPartnerTokenResponse.
 
 Example
 ```
