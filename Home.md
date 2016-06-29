@@ -10,7 +10,7 @@ The following needs to be installed on the client application referencing the li
 
 #How to use
 First we must reference the Lenddo API and Response namespace. The API namespace contains the client classes that we instantiate to access the necessary services while the API.Response namespace contains the classes that defines the response types that the clients may return.
-```
+```c#
 using Lenddo.API;
 using Lenddo.API.Responses;
 ```
@@ -18,7 +18,7 @@ For this example, we will use the [ServiceClient](https://github.com/Lenddo/c-sh
 
 * An API User key is a unique identifier provided by Lenddo to identify the partner application
 * API Secret is a hash provided by Lenddo to a partner that is used to authenticate the API User
-```
+```c#
 string API_USER = "AUniQuEcodeProviDedByL3nDdo";
 string API_SECRET = "SEcR3TKeyThatISassOciaTedWithTHeAPIUser";
 ServiceClient serviceClient = new ServiceClient(API_USER, API_SECRET);
