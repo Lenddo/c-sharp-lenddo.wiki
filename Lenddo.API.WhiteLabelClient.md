@@ -21,82 +21,63 @@ This function allows you to send social network oauth tokens to Lenddo. These to
 
 Example
 ```
-serviceClient.ApplicationVerification(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (IResponse result) => {
-                ApplicationVerificationResponse response = (ApplicationVerificationResponse) result;
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        this.txtLenddoSays.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        this.txtLenddoSays.Text = "ERROR:" + response.Error.Message;
-                    }
-                }
-                else
-                {
-                    this.txtLenddoSays.Text = "Hello Partnerscript#" + response.Data.PartnerScriptId.ToString() + "!";
-                }
-            });
+WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
+whiteLabelClient.SendPartnerToken(CLIENT_ID, WhiteLabelClient.Providers.Facebook,
+	"V@l1dOAuthKeyF0RProV1Der", null, (SendPartnerTokenResponse response) => {
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		this.txtLenddoSays.Text = "Generated profile Id '" + response.Data.ProfileId.ToString() + "'.";
+	}
+});
 ```
 
-##ApplicationScore(string applicationId, string partnerScriptId, Callback clientCallback)
-This function checks the Lenddo Score result of the User Application.
+##CommitPartnerJobCallback
+```
+//Format
+CommitPartnerJob(string applicationId, string partnerScriptId, string[] profileIds, VerificationData verification, CommitPartnerJobCallback clientCallback)
+```
+This function creates a job for scoring based on the a one-time-use id (known as the APPLICATION_ID), a list of profile_ids which you gathered from the first service call, and finally a partner_script_id which dictates how Lenddo will inform you of the results.
 
 ###Parameters
-* applicationId - The unique id of the application submission.
-* partnerScriptId- The partnerscript id used during the application submission.
-* clientCallback - An anonymous function that gets called upon completion. This function must contain parameter of type IResponse.
+* **applicationId** - This is essentially a one time use transaction id. Once this ID is used it cannot be used again. You can use this value in the ServiceClient::applicationScore to retrieve the score results.
+* **partnerScriptId**- this is the Partnerscript Id that will be used for the transaction.
+* **profileIds**- This is an array of ID's composed from the results from calling the WhiteLabelClient.SendPartnerToken.
+* **verification**- This is an optional argument which will allow you to send probe data with the verification struct object.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type CommitPartnerJobResponse.
 
 Example
 ```
-serviceClient.ApplicationScore(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (IResponse result) => {
-                ApplicationScoreResponse response = (ApplicationScoreResponse) result;
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        this.txtLenddoSays.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        this.txtLenddoSays.Text = "ERROR:" + response.Error.Message;
-                    }
+WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
+whiteLabelClient.CommitPartnerJob(CLIENT_ID, PARTNER_SCRIPT_ID, profileIds, ver, (CommitPartnerJobResponse response) => {
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+                if (response.Data.IsSuccess) {
+                    Textbox1.Text = "Job submitted successfully!";
+                } else
+                    this.txtLenddoSays.Text = "Job was not submitted successfully!";
                 }
-                else
-                {
-                    this.txtLenddoSays.Text = "Congratulations! You scored " + response.Data.Score.ToString() + "!";
-                }
-            });
-```
-
-##ApplicationDecision(string applicationId, string partnerScriptId, Callback clientCallback)
-This function checks the Lenddo Decision for the User Application.
-
-###Parameters
-* applicationId - The unique id of the application submission.
-* partnerScriptId- The partnerscript id used during the application submission.
-* clientCallback - An anonymous function that gets called upon completion. This function must contain parameter of type IResponse.
-
-Example
-```
-serviceClient.ApplicationDecision(MYNT_CLIENT_ID, MYNT_PARTNER_SCRIPT_ID, (IResponse result) => {
-                ApplicationDecisionResponse response = (ApplicationDecisionResponse) result;
-                if (response.Error != null)
-                {
-                    if (response.Body != null)
-                    {
-                        this.txtLenddoSays.Text = "Error returned:" + response.Body;
-                    }
-                    else
-                    {
-                        this.txtLenddoSays.Text = "ERROR:" + response.Error.Message;
-                    }
-                }
-                else
-                {
-                    this.txtLenddoSays.Text = "Lenddo recomends that you " + response.Data.Decision.ToString() + " the applicant!";
-                }
-            });
+	}
+});
 ```
