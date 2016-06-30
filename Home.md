@@ -2,7 +2,8 @@
 The C# Lenddo Client is a .NET (portable) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate.
 
 #Dependencies
-The following needs to be installed on the client application referencing the library. You can find these dll in NuGet Package Manager of Visual Studio.
+The following needs to be installed on the client application referencing the library. You can find these dll in [NuGet Package Manager](https://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) of Visual Studio.
+_[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
 * PCLCrypto v2.0.147
 * Microsoft.AspNet.WebApi.Client v5.2.3
 
