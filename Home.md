@@ -1,11 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
-
-- [Latest Version : 1.0.0.0](#latest-version--1000)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 #Introduction
 The C# Lenddo Client is a .NET (portable) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate.
 
