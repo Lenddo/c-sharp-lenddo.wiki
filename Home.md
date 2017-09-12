@@ -11,7 +11,7 @@ _[for instructions on using NuGet please check out this [link](http://www.c-shar
 First, we must reference the Lenddo SDK and Response namespace. The namespace contains the client classes that we instantiate to access the necessary services.
 
 ```c#
-using Lenddo.SDK.ServiceClient;
+using Lenddo.SDK;
 ```
 For this example, we will use the [ServiceClient](https://github.com/Lenddo/c-sharp-lenddo/wiki/Lenddo.SDK.ServiceClient). To instantiate any Lenddo Client, it requires an API User Key and API Secret which is required to securely perform the necessary connections.
 
