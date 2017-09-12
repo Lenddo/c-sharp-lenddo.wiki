@@ -1,14 +1,17 @@
 #Introduction
-The C# Lenddo Client is a .NET (portable) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate.
+The C# Lenddo Client is a .NET Standard (1.3) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate.
 
 #Dependencies
-The following needs to be installed on the client application referencing the library. You can find these dll in [NuGet Package Manager](https://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) of Visual Studio.
+The following needs to be installed on the client application referencing the library. You can find of these DLL's in [NuGet Package Manager](https://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) of Visual Studio.
 _[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
 * Newtonsoft.json 10.0.3
+* System.Net.Http v4.3.2
 * System.Runtime.Serialization.Json 4.3.0
+* System.Runtime.Serialization.Primitives 4.3.0
+(Note that installing these will also include some dependent modules)
 
 #How to use
-First, we must reference the Lenddo SDK and Response namespace. The namespace contains the client classes that we instantiate to access the necessary services.
+First, start a new project whether a console or webform application then add the LenddoSDK.dll as a reference to this project. The namespace Lenddo.SDK contains the client classes that we instantiate to access the necessary services.
 
 ```c#
 using Lenddo.SDK;
@@ -23,7 +26,7 @@ string API_SECRET = "SEcR3TKeyThatISassOciaTedWithTHeAPIUser";
 ServiceClient serviceClient = new ServiceClient(API_USER, API_SECRET);
 ```
 
-Let us invoke the ApplicationVerification function and see the response
+Let us invoke the GetApplicationVerification function and see the response
 ```c#
 
 serviceClient.GetApplicationVerification("MyPartnerScriptId", "MyAppId", (ServiceClient.GetApplicationVerificationResponse response) => {
@@ -47,6 +50,7 @@ serviceClient.GetApplicationVerification("MyPartnerScriptId", "MyAppId", (Servic
     } catch (Exception ex) {
         //handle errors here
     }
+    Console.Readline();
 });
 ```
 
