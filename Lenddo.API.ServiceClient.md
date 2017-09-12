@@ -3,18 +3,19 @@ The Service Client is used for checking a Lenddo Application Submission's state.
 
 ##GetApplicationVerification
 ```c#
-GetApplicationVerification(string applicationId, string partnerScriptId, Callback clientCallback)
+GetApplicationVerification(string partnerScriptId, string applicationId, Callback clientCallback)
 This function checks the verification state of the User Application.
 ```
 
 ###Parameters
-* **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
+* **applicationId** - The unique id of the application submission.
 * **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type GetApplicationVerificationResponse.
 
 Example
 ```c#
-serviceClient.GetApplicationVerification(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationVerificationResponse response) => {
+serviceClient.GetApplicationVerification(PARTNER_SCRIPT_ID, APPLICATION_ID,
+ (ServiceClient.GetApplicationVerificationResponse response) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
@@ -35,18 +36,18 @@ serviceClient.GetApplicationVerification(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceC
 
 ##GetApplicationScore
 ```c#
-GetApplicationScore(string applicationId, string partnerScriptId, Callback clientCallback)
+GetApplicationScore(string partnerScriptId,  string applicationId, Callback clientCallback)
 This function checks the Lenddo Score result of the User Application.
 ```
 
 ###Parameters
-* **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
+* **applicationId** - The unique id of the application submission.
 * **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type GetApplicationScoreResponse.
 
 Example
 ```c#
-serviceClient.GetApplicationScore(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationScoreResponse response ) => {
+serviceClient.GetApplicationScore(PARTNER_SCRIPT_ID, APPLICATION_ID, (ServiceClient.GetApplicationScoreResponse response ) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
@@ -67,18 +68,18 @@ serviceClient.GetApplicationScore(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.G
 
 ##GetApplicationDecision
 ```c#
-GetApplicationDecision(string applicationId, string partnerScriptId, Callback clientCallback)
+GetApplicationDecision(string partnerScriptId, string applicationId, Callback clientCallback)
 This function checks the Lenddo Decision for the User Application.
 ```
 
 ###Parameters
-* **applicationId** - The unique id of the application submission.
 * **partnerScriptId**- The partnerscript id used during the application submission.
+* **applicationId** - The unique id of the application submission.
 * **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type GetApplicationDecisionResponse.
 
 Example
 ```c#
-serviceClient.GetApplicationDecision(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationDecisionResponse response ) => {
+serviceClient.GetApplicationDecision(PARTNER_SCRIPT_ID, APPLICATION_ID, (ServiceClient.GetApplicationDecisionResponse response ) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
