@@ -14,7 +14,7 @@ This function checks the verification state of the User Application.
 
 Example
 ```c#
-serviceClient.GetApplicationVerification(CLIENT_ID, PARTNER_SCRIPT_ID, (GetApplicationVerificationResponse response) => {
+serviceClient.GetApplicationVerification(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationVerificationResponse response) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
@@ -46,7 +46,7 @@ This function checks the Lenddo Score result of the User Application.
 
 Example
 ```c#
-serviceClient.GetApplicationScore(CLIENT_ID, PARTNER_SCRIPT_ID, (GetApplicationScoreResponse response ) => {
+serviceClient.GetApplicationScore(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationScoreResponse response ) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
@@ -78,7 +78,7 @@ This function checks the Lenddo Decision for the User Application.
 
 Example
 ```c#
-serviceClient.GetApplicationDecision(CLIENT_ID, PARTNER_SCRIPT_ID, (GetApplicationDecisionResponse response ) => {
+serviceClient.GetApplicationDecision(CLIENT_ID, PARTNER_SCRIPT_ID, (ServiceClient.GetApplicationDecisionResponse response ) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
