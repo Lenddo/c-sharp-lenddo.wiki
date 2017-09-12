@@ -26,7 +26,7 @@ ServiceClient serviceClient = new ServiceClient(API_USER, API_SECRET);
 Let us invoke the ApplicationVerification function and see the response
 ```c#
 
-serviceClient.GetApplicationVerification("MyPartnerScriptId", "MyAppId", (GetApplicationVerificationResponse result) => {
+serviceClient.GetApplicationVerification("MyPartnerScriptId", "MyAppId", (ServiceClient.GetApplicationVerificationResponse response) => {
     try {
         //Lenddo server has responded, do anything you want here
  if (response.Error != null)
