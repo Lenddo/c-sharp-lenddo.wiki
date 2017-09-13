@@ -22,7 +22,7 @@ This function allows you to send social network oauth tokens to Lenddo. These to
 Example
 ```c#
 WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
-whiteLabelClient.SendPartnerToken(CLIENT_ID, WhiteLabelClient.Providers.Facebook,
+whiteLabelClient.SendPartnerToken(APPLICATION_ID, WhiteLabelClient.Providers.Facebook,
 	"V@l1dOAuthKeyF0RProV1Der", null, (SendPartnerTokenResponse response) => {
 	if (response.Error != null)
 	{
@@ -59,7 +59,7 @@ This function creates a job for scoring based on the a one-time-use id (known as
 Example
 ```c#
 WhiteLabelClient whiteLabelClient = new WhiteLabelClient(API_USER, API_SECRET);
-whiteLabelClient.CommitPartnerJob(CLIENT_ID, PARTNER_SCRIPT_ID, profileIds, ver, (CommitPartnerJobResponse response) => {
+whiteLabelClient.CommitPartnerJob(APPLICATION_ID, PARTNER_SCRIPT_ID, profileIds, ver, (CommitPartnerJobResponse response) => {
 	if (response.Error != null)
 	{
 		if (response.Body != null)
