@@ -5,6 +5,7 @@ The C# Lenddo Client is a .NET Standard (1.3) Class Library used to make it easi
 The following needs to be installed on the client application referencing the library. You can find of these DLL's in [NuGet Package Manager](https://visualstudiogallery.msdn.microsoft.com/27077b70-9dad-4c64-adcf-c7cf6bc9970c) of Visual Studio.
 _[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
 * Newtonsoft.json 10.0.3
+* System.Json v4.4.0
 * System.Net.Http v4.3.2
 * System.Runtime.Serialization.Json 4.3.0
 * System.Runtime.Serialization.Primitives 4.3.0
