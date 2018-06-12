@@ -1,14 +1,14 @@
-#Introduction
+# Introduction
 The **WhiteLabelClient** allows 3rd party clients to utilize Lenddo services without having the user leave their own ecosystem. It provides two primary functions, sending a network token (SendPartnerToken), and sending an application (CommitPartnerJob).
 
-##SendPartnerToken
+## SendPartnerToken
 ```c#
 //Format
 SendPartnerToken(string applicationId, WhiteLabelClient.Providers provider, string oAuthKey, string oAuthSecret, JsonObjet extra_data, SendPartnerTokenCallback clientCallback)
 ```
 This function allows you to send social network oauth tokens to Lenddo. These tokens will be used in the second step (CommitPartnerJob) to provide scoring services for your client. This call returns a profile_id which you will be required to save so that you can send it for use with the CommitPartnerJob function.
 
-###Parameters
+### Parameters
 * **applicationId** - this is the client id that you're posting the token for. This must match the APPLICATION_ID you use in the CommitPartnerJob function.
 * **provider**- this is the token provider. Valid values are provided in the enum WhiteLabelClient.Providers.
 * **oAuthKey**- this is the key returned by oauth for interacting with the token.
@@ -45,14 +45,14 @@ whiteLabelClient.SendPartnerToken(APPLICATION_ID, WhiteLabelClient.Providers.Fac
 });
 ```
 
-##CommitPartnerJobCallback
+## CommitPartnerJobCallback
 ```c#
 //Format
 CommitPartnerJob(string partnerScriptId, string applicationId, JsonArray profileIds, JsonObject verification, CommitPartnerJobCallback clientCallback)
 ```
 This function creates a job for scoring based on a one-time-use id (known as the APPLICATION_ID), a list of profile_ids which you gathered from the first service call, and finally a partner_script_id which dictates how Lenddo will inform you of the results.
 
-###Parameters
+### Parameters
 * **partnerScriptId**- this is the Partnerscript Id that will be used for the transaction.
 * **applicationId** - This is essentially a one-time use transaction id. Once this ID is used it cannot be used again. You can use this value in the ServiceClient::applicationScore to retrieve the score results.
 * **profileIds**- This is a JSON Array of ID's composed from the results from calling the WhiteLabelClient.SendPartnerToken.
