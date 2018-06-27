@@ -97,3 +97,67 @@ serviceClient.GetApplicationDecision(PARTNER_SCRIPT_ID, APPLICATION_ID, (Service
 	}
 });
 ```
+
+## GetApplicationFeatures
+```c#
+GetApplicationFeatures(string partnerScriptId, string applicationId, Callback clientCallback)
+This function checks the ApplicationFeatures for the transaction.
+```
+
+### Parameters
+* **partnerScriptId**- The partnerscript id used during the application submission.
+* **applicationId** - The unique id of the application submission.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type GetApplicationFeaturesResponse.
+
+Example
+```c#
+serviceClient.GetApplicationFeatures(PARTNER_SCRIPT_ID, APPLICATION_ID, (ServiceClient.GetApplicationFeaturesResponse response ) => {
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		Textbox1.Text = "Application Features count: " + response.Data.Features.Length;
+	}
+});
+```
+
+## GetApplicationMultipleScores
+```c#
+GetApplicationMultipleScores(string partnerScriptId, string applicationId, Callback clientCallback)
+This function retrieves the Multiple Applications Scores for the transaction.
+```
+
+### Parameters
+* **partnerScriptId**- The partnerscript id used during the application submission.
+* **applicationId** - The unique id of the application submission.
+* **clientCallback** - An anonymous function that gets called upon completion. This function must contain parameter of type GetApplicationMultipleScoresResponse.
+
+Example
+```c#
+serviceClient.GetApplicationMultipleScores(PARTNER_SCRIPT_ID, APPLICATION_ID, (ServiceClient.GetApplicationMultipleScoresResponse response ) => {
+	if (response.Error != null)
+	{
+		if (response.Body != null)
+		{
+			Textbox1.Text = "Error returned:" + response.Body;
+		}
+		else
+		{
+			Textbox1.Text = "ERROR:" + response.Error.Message;
+		}
+	}
+	else
+	{
+		//perform something against response.Data here
+	}
+});
+```
