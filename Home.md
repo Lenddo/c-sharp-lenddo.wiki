@@ -1,5 +1,5 @@
 # Introduction
-The C# Lenddo Client is a .NET Standard (1.3) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate. This library is available here but is best retrieved thru NUGET.
+The C# Lenddo Client is a .NET Standard (2.0) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate. This library is available here but is best retrieved thru NUGET.
 
 # How to use
 First, start a new project whether a console or webform application using the latest .NET Framework or Standard editions. 
