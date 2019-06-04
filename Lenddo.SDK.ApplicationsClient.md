@@ -82,10 +82,6 @@ openssl rsa -in private.pem -outform PEM -pubout -out public.pem
 ***
 # Functions
 The client object has 3 main functions explained below
-| Function Name	| GetApplications() |
-| ------------- | ----------------- |
-| Description	| Retrieves a list of applications based on the date range, page size and page index (pagination) |
-
 |Parameters	|•	pageSize - The size of records (max 100) to retrieve per request/page|
 |               |•	pageNumber - The page number to retrieve from|
 |               |•	dateFrom - The date the request will start at. defaults to system time less 24 hours|
@@ -95,9 +91,6 @@ The client object has 3 main functions explained below
 | Function Name | GetApplications()  |
 |---|---|
 | Description | Retrieves a list of applications based on the date range, page size and page index (pagination) |
-| Parameters | •	pageSize - The size of records (max 100) to retrieve per request/page
-•	pageNumber - The page number to retrieve from
-•	dateFrom - The date the request will start at. defaults to system time less 24 hours
-•	dateTo - The date the request will stop at. defaults to system time |
-|   |   |
+| Parameters | •	pageSize - The size of records (max 100) to retrieve per request/page •	pageNumber - The page number to retrieve from •	dateFrom - The date the request will start at. defaults to system time less 24 hours •	dateTo - The date the request will stop at. defaults to system time |
+| Sample JSON result | {{"application_ids": ["TESTjvw6irp0", "qa-5XrLajgGK9", "hdjdjdjcjciftyyey46355", "gjtiggfryuf4534", "hfufitkghhj", "qa-44GyoKLuGU", "ufnkg", "gggygryftt4557876", "jvyhfugruytf6355", "qa-FmOydnAn0F"], "data_count": 19, "page_count": 2}} |
 
