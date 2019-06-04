@@ -84,6 +84,7 @@ openssl rsa -in private.pem -outform PEM -pubout -out public.pem
 The client object has 3 main functions explained below
 |Function Name	| GetApplications()|
 |Description	| Retrieves a list of applications based on the date range, page size and page index (pagination)|
+
 |Parameters	|•	pageSize - The size of records (max 100) to retrieve per request/page|
 |               |•	pageNumber - The page number to retrieve from|
 |               |•	dateFrom - The date the request will start at. defaults to system time less 24 hours|
