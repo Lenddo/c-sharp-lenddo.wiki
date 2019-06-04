@@ -2,13 +2,20 @@
 The C# Lenddo Client is a .NET Standard (1.3) Class Library used to make it easier for .NET Developers to create applications to access the Lenddo Services. The function calls are all done asynchronously and responses are received thru a callback delegate. This library is available here but is best retrieved thru NUGET.
 
 # How to use
-First, start a new project whether a console or webform application using the latest .NET Framework or Standard editions. Then add the LenddoSDK.dll as a reference to this project. you may add it manually as a referenced dll or via Nuget Package Manager. The namespace Lenddo.SDK contains the client classes that we instantiate to access the necessary services.
+First, start a new project whether a console or webform application using the latest .NET Framework or Standard editions. 
+![New project creation using Visual Studio](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/new_project.png)
+Then add the LenddoSDK.dll as a reference to this project. you may add it manually as a referenced dll or via Nuget Package Manager.
 
 # Nuget Package Installation
-The best way to use the SDK is thru Nuget. The following needs to be installed on the client application. _[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
+The best way to use the SDK is thru Nuget. 
+
+![NUGET: LenddoSDK](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/nuget_open.png)
+The following needs to be installed on the client application. _[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
 * LenddoSDK v2.6.0
 * System.Json v4.5.0
 (Note that installing these may also auto include some dependent modules)
+![NUGET: LenddoSDK](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/nuget_lenddosdk.png)
+![NUGET: LenddoSDK](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/nuget_json.png)
 
 ```c#
 using Lenddo.SDK;
