@@ -92,4 +92,9 @@ The client object has 3 main functions explained below
 |               |•	dateTo - The date the request will stop at. defaults to system time|
 |Sample JSON result|	{{"application_ids": ["TESTjvw6irp0", "qa-5XrLajgGK9", "hdjdjdjcjciftyyey46355", "gjtiggfryuf4534", "hfufitkghhj", "qa-44GyoKLuGU", "ufnkg", "gggygryftt4557876", "jvyhfugruytf6355", "qa-FmOydnAn0F"], "data_count": 19, "page_count": 2}}|
 
+|   |   |   |   |   |
+|---|---|---|---|---|
+|   |   |   |   |   |
+|   |   |   |   |   |
+|   |   |   |   |   |
 
