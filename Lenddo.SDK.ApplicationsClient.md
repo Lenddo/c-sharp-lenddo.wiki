@@ -84,11 +84,28 @@ openssl rsa -in private.pem -outform PEM -pubout -out public.pem
 ## GetApplications()
 Retrieves a list of applications based on the date range, page size and page index (pagination)
 ### Parameters 
-    •	pageSize - The size of records (max 100) to retrieve per request/page
-    •	pageNumber - The page number to retrieve from
-    •	dateFrom - The date the request will start at. defaults to system time less 24 hours
-    •	dateTo - The date the request will stop at. defaults to system time
+• pageSize - The size of records (max 100) to retrieve per request/page
+• pageNumber - The page number to retrieve from
+• dateFrom - The date the request will start at. defaults to system time less 24 hours
+• dateTo - The date the request will stop at. defaults to system time
 ### Sample JSON result
 ```
 {{"application_ids": ["TESTjvw6irp0", "qa-5XrLajgGK9", "hdjdjdjcjciftyyey46355", "gjtiggfryuf4534", "hfufitkghhj", "qa-44GyoKLuGU", "ufnkg", "gggygryftt4557876", "jvyhfugruytf6355", "qa-FmOydnAn0F"], "data_count": 19, "page_count": 2}}
+```
+## GetApplicationData()
+Retrieves the partner_data, verification_data, verification_results and documents_submitted for a specific application id on that partnerscript.
+### Parameters 
+• application_id - The unique application transaction identifier
+### Sample JSON result
+```
+{{"application_ids": ["TESTjvw6irp0", "qa-5XrLajgGK9", "hdjdjdjcjciftyyey46355", "gjtiggfryuf4534", "hfufitkghhj", "qa-{{"documents_submitted": [{"binary_id": "5ce4fcb9710bc0858f9b7deb", "type": "Selfie"}], "partner_data": {"application_id": "gjtiggfryuf4534", "partnerscript_id": "5c176c19f5b4950142448541"}, "verification_data": {"address": {"administrative_division": null, "city": null, "country_code": null, "latitude": 0, "line_1": null, "line_2": null, "longitude": 0, "postal_code": null}, "date_of_birth": null, "email": null, "employer": null, "employment_period": {"end_date": null, "start_date": null}, "mothers_maiden_name": {"first": null, "last": null, "middle": null}, "name": {"first": null, "last": null, "middle": null}, "phone": {"home": null, "mobile": null}, "university": null, "work_address": {"administrative_division": null, "city": null, "country_code": null, "latitude": 0, "line_1": null, "line_2": null, "longitude": 0, "postal_code": null}, "work_email": null}, "verification_results": {}}}
+```
+## GetApplicationDocument()
+Retrieves the content of the specific document. It will contain the format and the base64 version of the data. Make sure to use Convert.FromBase64String() to turn it into byte[]
+### Parameters 
+• application_id - The unique application transaction identifier
+• document_id - The unique application document identifier
+### Sample JSON result
+```
+{{"content": {"format": "jpg", "value": "/9j/4AAQSkZJRgABAQAA............."}}}
 ```
