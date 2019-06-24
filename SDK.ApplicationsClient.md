@@ -1,7 +1,20 @@
 This guide aims to help you easily utilize the ApplicationsClient introduced in V2.6.0.  ApplicationsClient allows our partners in retrieving their data securely thru cryptography. The only way to decrypt the data transferred is by having the private key owned by the client and not shared to us. The client only needs to provide us the public key for it.
 
 ***
+# Decryption Key
+The decryption key (PEM File) should exist in your local directory or network which will then be used during instantiation of the client
 
+To generate the key, run the following in your terminal to create the private key
+```
+openssl genrsa -out private.pem 2048
+```
+
+Then create a public key (this will be provided to us through your respective account manager)
+```
+openssl rsa -in private.pem -outform PEM -pubout -out public.pem
+```
+
+***
 # Sample App
 To start, make sure you have followed the sample instructions in the [https://github.com/Lenddo/c-sharp-lenddo/wiki](Wiki Homepage). after that, we add a simple button in MainWindow.xaml
 ![Add button for test app](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/frodo_app_add_button.png)
@@ -66,20 +79,7 @@ now run the app and click the button. You should get something like the response
 
 ***
 
-# Decryption Key
-The decryption key (PEM File) should exist in your local directory or network which will then be used during instantiation of the client
 
-To generate the key, run the following in your terminal to create the private key
-```
-openssl genrsa -out private.pem 2048
-```
-
-Then create a public key (this will be provided to us through your respective account manager)
-```
-openssl rsa -in private.pem -outform PEM -pubout -out public.pem
-```
-
-***
 # Functions
 ## GetApplications()
 Retrieves a list of applications based on the date range, page size and page index (pagination)
