@@ -42,7 +42,7 @@ namespace MyLenddoIntegration
         public MainWindow()
         {
             InitializeComponent();
-            Lenddo.SDK.Config.Environment = "qa";
+            // Lenddo.SDK.Config.Environment = "qa";
             applicationsClient = new ApplicationsClient(strApiKey, strApiSecret, strPartnerScriptId, PRIVATE_DECRYPT_KEY_PATH);
         }
 
