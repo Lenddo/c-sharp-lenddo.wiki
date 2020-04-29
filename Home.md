@@ -12,7 +12,7 @@ The best way to use the SDK is thru Nuget.
 ![NUGET: LenddoSDK](https://raw.githubusercontent.com/Lenddo/c-sharp-lenddo/master/guide/images/nuget_open.png)
 
 The following needs to be installed on the client application. _[for instructions on using NuGet please check out this [link](http://www.c-sharpcorner.com/UploadFile/8a67c0/use-nuget-package-manager-in-visual-studio-2015/)]_
-* LenddoSDK v2.6.0
+* LenddoSDK v2.8.0
 * System.Json v4.5.0
 (Note that installing these may also auto include some dependent modules)
 
